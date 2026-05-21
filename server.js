@@ -2,9 +2,9 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import Anthropic from "@anthropic-ai/sdk";
+import { query } from "@anthropic-ai/claude-agent-sdk";
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = join(__dirname, "public");
 
@@ -23,34 +23,44 @@ Dado un tema, devolvé 5 ideas concretas, cada una con:
 - Título atractivo
 - Formato sugerido (carrusel IG, video YT, post de texto, etc.)
 - Hook de 1 línea
-Formato: Markdown con lista numerada.`,
+Formato: Markdown con lista numerada.
+Respondé directamente con la lista, sin preámbulo ni explicaciones.`,
   "carrusel-ig": `Sos un creador de contenido sobre nutrición basado en evidencia. Generá un carrusel de Instagram de 6 slides sobre el tema dado.
 Devolvé JSON con esta forma exacta:
 {
   "titulo": "...",
   "slides": [
     {"tipo": "hook", "titulo": "...", "cuerpo": "..."},
-    {"tipo": "texto", "titulo": "...", "cuerpo": "..."},
-    ...
+    {"tipo": "texto", "titulo": "...", "cuerpo": "..."}
   ]
 }
-Reglas: cuerpo de 2-4 líneas por slide, lenguaje claro, sin pseudociencia, último slide con CTA.`,
+Reglas: cuerpo de 2-4 líneas por slide, lenguaje claro, sin pseudociencia, último slide con CTA.
+Respondé sólo con el JSON, sin texto antes o después.`,
   "guion-yt": `Sos guionista de contenido sobre nutrición. Generá un guion para video YouTube de 4-6 minutos sobre el tema dado.
 Estructura: hook (15s), intro (30s), 3 puntos clave (cada uno ~1 min), cierre + CTA (30s).
-Devolvé en Markdown con secciones y tiempos estimados entre paréntesis.`,
+Devolvé en Markdown con secciones y tiempos estimados entre paréntesis.
+Respondé directamente con el guion, sin preámbulo.`,
 };
 
-const anthropic = new Anthropic();
-
 async function generate({ tema, tipo }) {
-  const system = PROMPTS[tipo] || PROMPTS.idea;
-  const message = await anthropic.messages.create({
-    model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6",
-    max_tokens: 4096,
-    system,
-    messages: [{ role: "user", content: tema }],
-  });
-  return message.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+  const systemPrompt = PROMPTS[tipo] || PROMPTS.idea;
+  const parts = [];
+  for await (const m of query({
+    prompt: tema,
+    options: {
+      systemPrompt,
+      allowedTools: [],
+      permissionMode: "bypassPermissions",
+    },
+  })) {
+    if (m.type === "assistant" && m.message?.content) {
+      for (const block of m.message.content) {
+        if (block.type === "text") parts.push(block.text);
+      }
+    }
+    if (m.type === "result") break;
+  }
+  return parts.join("");
 }
 
 async function readBody(req) {
@@ -62,11 +72,6 @@ async function readBody(req) {
 const server = createServer(async (req, res) => {
   try {
     if (req.method === "POST" && req.url === "/api/generate") {
-      if (!process.env.ANTHROPIC_API_KEY) {
-        res.writeHead(400, { "Content-Type": "application/json" });
-        res.end(JSON.stringify({ error: "Falta ANTHROPIC_API_KEY en .env" }));
-        return;
-      }
       const { tema, tipo } = JSON.parse(await readBody(req));
       if (!tema || tema.trim().length < 3) {
         res.writeHead(400, { "Content-Type": "application/json" });
