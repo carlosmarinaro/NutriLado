@@ -1,0 +1,30 @@
+node_modules/
+.next/
+out/
+
+# Env
+.env
+.env.local
+.env*.local
+
+# DB local
+db/*.db
+db/*.db-journal
+
+# Uploads del usuario (no van a git)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Outputs generados
+public/generated/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log

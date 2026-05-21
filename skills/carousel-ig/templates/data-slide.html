@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url("../../../brand/tokens.css");
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1350px;
+    background: var(--brand-bg-light);
+    color: var(--brand-text-base);
+    font-family: var(--font-body);
+    padding: var(--ig-carousel-margin);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .number {
+    font-family: var(--font-display);
+    font-size: 320px;
+    line-height: 0.9;
+    color: var(--brand-accent);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .label {
+    font-family: var(--font-display);
+    font-size: var(--ig-carousel-title);
+    line-height: 1.1;
+    margin-top: 24px;
+    max-width: 90%;
+    font-weight: 600;
+  }
+
+  .explanation {
+    font-size: var(--ig-carousel-body);
+    line-height: 1.35;
+    margin-top: 40px;
+    color: var(--brand-text-base);
+    max-width: 90%;
+    font-weight: 400;
+  }
+
+  .source {
+    position: absolute;
+    bottom: calc(var(--ig-carousel-margin) + 60px);
+    left: var(--ig-carousel-margin);
+    font-family: var(--font-caption);
+    font-size: var(--ig-carousel-caption);
+    color: var(--brand-text-soft);
+    font-style: italic;
+  }
+
+  .slide-indicator {
+    position: absolute;
+    bottom: var(--ig-carousel-margin);
+    left: var(--ig-carousel-margin);
+    font-family: var(--font-caption);
+    font-size: var(--ig-carousel-caption);
+    color: var(--brand-text-soft);
+    letter-spacing: 0.15em;
+  }
+
+  .brand-mark {
+    position: absolute;
+    bottom: var(--ig-carousel-margin);
+    right: var(--ig-carousel-margin);
+    font-family: var(--font-caption);
+    font-size: var(--ig-carousel-caption);
+    color: var(--brand-text-soft);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+  <div class="number">{{number}}</div>
+  <div class="label">{{label}}</div>
+  <p class="explanation">{{explanation}}</p>
+
+  <div class="source">{{source}}</div>
+  <div class="slide-indicator">{{slide_n}} / {{total_slides}}</div>
+  <div class="brand-mark">@TU_HANDLE</div>
+</body>
+</html>

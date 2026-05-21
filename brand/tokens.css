@@ -1,0 +1,52 @@
+/* ============================================================
+   Brand Tokens — derivados de brand/brand-system.md
+   Cambiar valores acá actualiza TODO el sistema visual.
+   ============================================================ */
+
+:root {
+  /* --- Paleta (placeholders, reemplazar con valores reales) --- */
+  --brand-primary:    #1a1a1a;  /* PLACEHOLDER */
+  --brand-accent:     #d4a017;  /* PLACEHOLDER */
+  --brand-bg-light:   #fafaf7;  /* PLACEHOLDER */
+  --brand-bg-dark:    #0f0f0f;  /* PLACEHOLDER */
+  --brand-text-base:  #1a1a1a;  /* PLACEHOLDER */
+  --brand-text-soft:  #6b6b6b;  /* PLACEHOLDER */
+  --brand-alert:      #c44545;  /* PLACEHOLDER */
+
+  /* --- Tipografía --- */
+  --font-display: "PLACEHOLDER_DISPLAY", Georgia, serif;
+  --font-body:    "PLACEHOLDER_BODY", -apple-system, system-ui, sans-serif;
+  --font-caption: "PLACEHOLDER_CAPTION", -apple-system, system-ui, sans-serif;
+
+  /* --- Escalas tipográficas por formato --- */
+  /* Carrusel IG 1080x1350 */
+  --ig-carousel-hook:    72px;
+  --ig-carousel-title:   56px;
+  --ig-carousel-body:    36px;
+  --ig-carousel-caption: 24px;
+
+  /* Thumbnail YT 1280x720 */
+  --yt-thumb-title:      96px;
+  --yt-thumb-data:       140px;
+  --yt-thumb-subtitle:   42px;
+
+  /* Historia IG 1080x1920 */
+  --ig-story-hook:       84px;
+  --ig-story-body:       44px;
+
+  /* --- Espaciado --- */
+  --ig-carousel-margin:  80px;
+  --yt-thumb-margin:     60px;
+  --ig-story-margin:     80px;
+  --ig-story-safe-top:   250px;  /* zona segura sin overlays IG */
+  --ig-story-safe-bot:   250px;
+
+  /* --- Radios y bordes --- */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* --- Sombras (suaves, sin gradientes saturados) --- */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-text-on-photo: 0 2px 16px rgba(0, 0, 0, 0.4);
+}

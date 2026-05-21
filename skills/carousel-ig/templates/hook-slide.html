@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url("../../../brand/tokens.css");
+
+  /* Tipografías cargadas por el render server desde brand/fonts/ */
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1080px;
+    height: 1350px;
+    background: var(--brand-primary);
+    color: var(--brand-bg-light);
+    font-family: var(--font-display);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--ig-carousel-margin);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Si hay foto de fondo, se inyecta como <div class="bg-photo"> */
+  .bg-photo {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+  }
+  .bg-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,0.2) 0%,
+      rgba(0,0,0,0.55) 60%,
+      rgba(0,0,0,0.75) 100%
+    );
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  .hook-text {
+    font-size: var(--ig-carousel-hook);
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 90%;
+  }
+
+  .supporting-text {
+    font-family: var(--font-body);
+    font-size: var(--ig-carousel-body);
+    margin-top: 32px;
+    opacity: 0.85;
+    max-width: 85%;
+    font-weight: 400;
+  }
+
+  .slide-indicator {
+    position: absolute;
+    bottom: var(--ig-carousel-margin);
+    left: var(--ig-carousel-margin);
+    font-family: var(--font-caption);
+    font-size: var(--ig-carousel-caption);
+    opacity: 0.6;
+    letter-spacing: 0.15em;
+    z-index: 1;
+  }
+
+  .brand-mark {
+    position: absolute;
+    bottom: var(--ig-carousel-margin);
+    right: var(--ig-carousel-margin);
+    font-family: var(--font-caption);
+    font-size: var(--ig-carousel-caption);
+    opacity: 0.6;
+    letter-spacing: 0.1em;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+  <!-- {{#if bg_photo}} -->
+  <div class="bg-photo" style="background-image: url('{{bg_photo}}')"></div>
+  <!-- {{/if}} -->
+
+  <div class="content">
+    <h1 class="hook-text">{{hook_text}}</h1>
+    <!-- {{#if supporting_text}} -->
+    <p class="supporting-text">{{supporting_text}}</p>
+    <!-- {{/if}} -->
+  </div>
+
+  <div class="slide-indicator">01 / {{total_slides}}</div>
+  <div class="brand-mark">@TU_HANDLE</div>
+</body>
+</html>
