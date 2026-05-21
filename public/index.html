@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nutri Studio</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Nutri Studio</h1>
+      <p class="subtitle">Generador de contenido sobre nutrición con Claude.</p>
+    </header>
+
+    <form id="form">
+      <label>
+        <span>Tipo de contenido</span>
+        <select name="tipo" id="tipo">
+          <option value="idea">Ideas de contenido</option>
+          <option value="carrusel-ig">Carrusel de Instagram</option>
+          <option value="guion-yt">Guion para YouTube</option>
+        </select>
+      </label>
+
+      <label>
+        <span>Tema</span>
+        <textarea name="tema" id="tema" rows="3" required
+          placeholder="Ej: beneficios del omega 3 en adultos mayores"></textarea>
+      </label>
+
+      <button type="submit" id="btn">Generar</button>
+    </form>
+
+    <section id="resultado" hidden>
+      <div class="result-header">
+        <h2>Resultado</h2>
+        <button type="button" id="copy">Copiar</button>
+      </div>
+      <pre id="output"></pre>
+    </section>
+
+    <section id="error" hidden>
+      <h2>Error</h2>
+      <pre id="err-msg"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
